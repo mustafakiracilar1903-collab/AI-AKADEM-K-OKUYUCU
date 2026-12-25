@@ -2,6 +2,8 @@ import os
 import streamlit as st
 from google import genai
 import pypdf
+client= genai.Client (api_key=api_key)
+response=client.models.generate_content
 
 st.set_page_config(page_title="AI Akademik Okuyucu", layout="wide")
 
