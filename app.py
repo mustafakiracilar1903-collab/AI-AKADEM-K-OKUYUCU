@@ -2,7 +2,6 @@ import os
 import streamlit as st
 import genai
 import pypdf
-client= genai.Client (api_key=api_key)
 response=client.models.generate_content
 
 st.set_page_config(page_title="AI Akademik Okuyucu", layout="wide")
@@ -18,6 +17,7 @@ if (
   if api_key:
     st.session_state["GEMINI_API_KEY"] = api_key
     os.environ["GEMINI_API_KEY"] = api_key
+    client= genai.Client (api_key=api_key)
     st.rerun()
   else:
     st.warning("Devam etmek için lütfen API anahtarınızı girin.")
