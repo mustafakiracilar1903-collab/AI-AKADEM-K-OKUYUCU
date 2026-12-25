@@ -80,7 +80,7 @@ if uploaded_file or youtube_url:
         with st.spinner("Analiz ediliyor..."):
             try:
                 response = client.models.generate_content(
-                    model="gemini-1.5-flash-latest",
+                    model="gemini-1.5-flash",
                     contents=prompt
                 )
                 st.markdown(response.text)
